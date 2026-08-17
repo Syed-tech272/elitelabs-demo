@@ -111,7 +111,8 @@
 
 <script>
   // ======== CONFIG ========
-  const MAKE_WEBHOOK_URL = ""; // ← paste your Make.com webhook to go LIVE. Empty = demo mode.
+  // Live mode: add ?wh=<url-encoded Make webhook> to the page URL. Empty = demo mode.
+  const MAKE_WEBHOOK_URL = new URLSearchParams(location.search).get('wh') || "";
 
   const chat = document.getElementById('chat');
   const history = [];
