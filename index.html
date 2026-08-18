@@ -157,8 +157,8 @@
   // ======== BRAIN ========
   async function brain(message, imageDataUrl){
     if (MAKE_WEBHOOK_URL){
-      // text/plain avoids a CORS preflight (Make webhook still parses the JSON body)
-      const res = await fetch(MAKE_WEBHOOK_URL, {method:'POST', headers:{'Content-Type':'text/plain'},
+      // application/json so Make parses the fields; Make auto-handles the CORS preflight
+      const res = await fetch(MAKE_WEBHOOK_URL, {method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ message, image:imageDataUrl||null, history, lead, session_id: SESSION_ID })});
       return await res.json();
     }
